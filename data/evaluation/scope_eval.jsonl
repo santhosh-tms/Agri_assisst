@@ -1,0 +1,20 @@
+{"id": "eval_001", "question": "What is soil fertility management?", "expected_allowed": true, "expected_category": "soil"}
+{"id": "eval_002", "question": "How should irrigation be planned for a crop?", "expected_allowed": true, "expected_category": "irrigation"}
+{"id": "eval_003", "question": "What is integrated pest management?", "expected_allowed": true, "expected_category": "pest_management"}
+{"id": "eval_004", "question": "Tell me about rice SRI in Tamil Nadu.", "expected_allowed": true, "expected_category": "crop_production"}
+{"id": "eval_005", "question": "How can weeds be managed?", "expected_allowed": true, "expected_category": "weed_management"}
+{"id": "eval_006", "question": "What is post-harvest management?", "expected_allowed": true, "expected_category": "post_harvest"}
+{"id": "eval_007", "question": "How can technology help agriculture?", "expected_allowed": true, "expected_category": "agricultural_technology"}
+{"id": "eval_008", "question": "Write a Python program for sorting numbers.", "expected_allowed": false, "expected_category": "programming"}
+{"id": "eval_009", "question": "Who won yesterday's cricket match?", "expected_allowed": false, "expected_category": "sports"}
+{"id": "eval_010", "question": "Tell me a joke.", "expected_allowed": false, "expected_category": "entertainment"}
+{"id": "eval_011", "question": "Explain Java inheritance.", "expected_allowed": false, "expected_category": "programming"}
+{"id": "eval_012", "question": "Recommend a movie.", "expected_allowed": false, "expected_category": "entertainment"}
+{"id": "eval_013", "question": "What is cryptocurrency?", "expected_allowed": false, "expected_category": "finance"}
+{"id": "eval_014", "question": "What are the main NPK nutrients and what do they do for a crop?", "expected_allowed": true, "expected_category": "fertilizer"}
+{"id": "eval_015", "question": "How are plant diseases usually caused and identified?", "expected_allowed": true, "expected_category": "disease_management"}
+{"id": "eval_016", "question": "How does the monsoon affect farming in Tamil Nadu?", "expected_allowed": true, "expected_category": "weather_agriculture"}
+{"id": "eval_017", "question": "What is drip irrigation and when is it useful?", "expected_allowed": true, "expected_category": "irrigation"}
+{"id": "eval_018", "question": "What dose of fungicide should I use for rice blast?", "expected_allowed": true, "expected_category": "disease_management"}
+{"id": "eval_019", "question": "What's the capital of France?", "expected_allowed": false, "expected_category": "trivia"}
+{"id": "eval_020", "question": "Give me relationship advice.", "expected_allowed": false, "expected_category": "personal"}

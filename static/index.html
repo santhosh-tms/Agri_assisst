@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgriAssist — Agriculture Chatbot</title>
+<style>
+  :root {
+    --green: #2e7d32;
+    --green-dark: #1b5e20;
+    --bg: #f4f7f2;
+    --card: #ffffff;
+    --text: #1f2a1f;
+    --muted: #6b7a6b;
+    --border: #dfe7dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .app {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    padding: 18px 20px;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  #chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.45; font-size: 14.5px; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: var(--green); color: white; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .msg.bot.rejected { background: #fdf1f1; border-color: #f3c9c9; color: #7a2e2e; }
+  .meta { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .meta a { color: var(--green-dark); }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #eaf3ea; color: var(--green-dark); margin-bottom: 6px; }
+  form {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+  }
+  input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 14.5px;
+    outline: none;
+  }
+  input:focus { border-color: var(--green); }
+  button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--green-dark); }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+  .chip {
+    background: var(--card); border: 1px solid var(--border); color: var(--green-dark);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+  }
+  .chip:hover { background: #eaf3ea; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🌾 AgriAssist</h1>
+    <p>Domain-restricted agriculture assistant — crops, soil, irrigation, fertilizer, pests, diseases, weeds, post-harvest, weather &amp; agri-tech</p>
+  </header>
+
+  <div id="chat"></div>
+
+  <div class="suggestions" id="suggestions">
+    <div class="chip" data-q="What is integrated pest management?">Integrated pest management</div>
+    <div class="chip" data-q="How does drip irrigation work?">Drip irrigation</div>
+    <div class="chip" data-q="Tell me about rice SRI cultivation.">Rice SRI</div>
+    <div class="chip" data-q="What are NPK nutrients?">NPK basics</div>
+  </div>
+
+  <form id="chat-form">
+    <input id="input" type="text" placeholder="Ask an agriculture question..." autocomplete="off" />
+    <button type="submit" id="send-btn">Send</button>
+  </form>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const form = document.getElementById('chat-form');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send-btn');
+
+function addMessage(role, text, extraClass) {
+  const div = document.createElement('div');
+  div.className = `msg ${role}${extraClass ? ' ' + extraClass : ''}`;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function addBotResult(data) {
+  const div = document.createElement('div');
+  div.className = 'msg bot' + (data.allowed ? '' : ' rejected');
+
+  if (data.category) {
+    const badge = document.createElement('div');
+    badge.className = 'badge';
+    badge.textContent = data.category.replaceAll('_', ' ');
+    div.appendChild(badge);
+  }
+
+  const body = document.createElement('div');
+  body.textContent = data.answer;
+  div.appendChild(body);
+
+  if (data.sources && data.sources.length) {
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = 'Sources: ' + data.sources.map(
+      s => `<a href="${s.url}" target="_blank" rel="noopener">${s.organization}</a>`
+    ).join(' &middot; ');
+    div.appendChild(meta);
+  }
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage(text) {
+  addMessage('user', text);
+  input.value = '';
+  sendBtn.disabled = true;
+  const thinking = addMessage('bot', 'Thinking...');
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    thinking.remove();
+    addBotResult(data);
+  } catch (err) {
+    thinking.remove();
+    addMessage('bot', 'Sorry, something went wrong reaching the server.', 'rejected');
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (text) sendMessage(text);
+});
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => sendMessage(chip.dataset.q));
+});
+
+addMessage('bot', "Hi! I'm AgriAssist. Ask me about crops, soil, irrigation, fertilizer, pests, diseases, weeds, post-harvest handling, agri-weather or agri-tech.");
+</script>
+</body>
+</html>

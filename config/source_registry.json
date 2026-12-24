@@ -1,0 +1,44 @@
+[
+  {
+    "source_id": "icar-handbook-agriculture",
+    "organization": "Indian Council of Agricultural Research (ICAR)",
+    "title": "Handbook of Agriculture",
+    "url": "https://icar.gov.in/en/node/2803",
+    "notes": "Broad reference covering soil and water conservation, crop production, water management, fertilizers, diseases, pests and more."
+  },
+  {
+    "source_id": "icar-publications",
+    "organization": "ICAR",
+    "title": "ICAR All Publications",
+    "url": "https://icar.gov.in/en/all-publications",
+    "notes": "Official publication catalogue for expanding the corpus."
+  },
+  {
+    "source_id": "tnau-rice-sri",
+    "organization": "Tamil Nadu Agricultural University (TNAU)",
+    "title": "System of Rice Intensification (SRI) — Rice Crop Production",
+    "url": "https://agritech.tnau.ac.in/ta/Agriculture/agri_cropproduction_rice_sri.html",
+    "notes": "Tamil Nadu-specific rice/SRI cultivation material."
+  },
+  {
+    "source_id": "icar-nriipm-ifc",
+    "organization": "ICAR-National Research Centre for Integrated Pest Management",
+    "title": "Insecticide and Fungicide Calculators for Major Crops",
+    "url": "https://icar.gov.in/hi/node/10817",
+    "notes": "Official resource describing crop-specific pesticide information and dosage calculation tools; use current label/official recommendations rather than copying stale doses into the model."
+  },
+  {
+    "source_id": "tnau-crop-production-portal",
+    "organization": "Tamil Nadu Agricultural University (TNAU)",
+    "title": "Crop Production — Seasons, Varieties, Nutrient, Irrigation & Weed Management",
+    "url": "https://agritech.tnau.ac.in/agriculture/crop_production_varieties.html",
+    "notes": "TNAU Agritech Portal section on crop production practices across seasons and varieties."
+  },
+  {
+    "source_id": "tnau-agroclimatic-zones",
+    "organization": "Tamil Nadu Agricultural University (TNAU)",
+    "title": "Tamil Nadu Agro Climatic Zones",
+    "url": "https://tnau.ac.in/tamil-nadu-agro-climatic-zones/",
+    "notes": "Describes Tamil Nadu's seven agro-climatic zones (soil, rainfall, cropping pattern) used for zone-specific advisory."
+  }
+]

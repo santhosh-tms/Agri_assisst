@@ -1,0 +1,20 @@
+{
+  "name": "AgriAssist",
+  "purpose": "Domain-restricted agriculture RAG chatbot starter",
+  "records": 45,
+  "evaluation_cases": 20,
+  "source_count": 6,
+  "data_flow": [
+    "trusted source collection",
+    "cleaning",
+    "chunking",
+    "metadata enrichment",
+    "embedding",
+    "vector storage",
+    "scope classification",
+    "metadata-filtered retrieval",
+    "retrieval confidence check",
+    "grounded generation"
+  ],
+  "safety_note": "Do not treat the starter corpus as a substitute for current local agronomic advice."
+}

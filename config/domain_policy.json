@@ -1,0 +1,18 @@
+{
+  "domain": "agriculture",
+  "allowed_categories": [
+    "crop_production",
+    "soil",
+    "irrigation",
+    "fertilizer",
+    "pest_management",
+    "disease_management",
+    "weed_management",
+    "weather_agriculture",
+    "post_harvest",
+    "agricultural_technology"
+  ],
+  "default_rejection": "I'm sorry, I can only answer questions related to agriculture, such as crops, soil, irrigation, fertilizers, pests, diseases, weeds, farm practices, and agricultural technology.",
+  "grounding_rule": "Answer only from retrieved approved context. If the context does not support the answer, say that the information is not available in the approved knowledge base.",
+  "safety_rule": "Do not invent pesticide/fungicide/herbicide doses, product names, application rates, waiting periods, or field-specific treatment plans. For such requests, use current authoritative recommendations and advise consultation with a qualified local agricultural expert when necessary."
+}

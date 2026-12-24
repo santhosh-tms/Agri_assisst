@@ -1,0 +1,15 @@
+# Core
+python-dotenv
+pydantic
+
+# API + server
+fastapi
+uvicorn[standard]
+
+# Retrieval (lightweight, no big model download)
+scikit-learn
+numpy
+
+# Optional: enable grounded LLM answers instead of extractive answers
+# by installing this and setting ANTHROPIC_API_KEY
+anthropic
